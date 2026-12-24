@@ -1,63 +1,121 @@
-# Larping
+<h1 align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="Larping — Follow a link. Find a constellation.">
+</h1>
 
-Explore your Markdown vault as a moving galaxy, a neural map, or five other interactive views. Point and pinch to open notes, follow links, and dictate changes offline.
+<p align="center">
+  <a href="#quick-start"><img src="docs/assets/platform.svg" alt="Platform: Linux"></a>
+  <a href="requirements.txt"><img src="docs/assets/python.svg" alt="Tested with Python 3.11"></a>
+  <a href="#choose-a-view"><img src="docs/assets/views.svg" alt="Seven atlas views"></a>
+</p>
 
-![Larping in Galaxy view with a synthetic test vault](docs/galaxy.png)
+Open a folder of Markdown notes, pinch a star to read it, and follow its links to see which ideas connect. You can also do the whole walkthrough with a mouse and keyboard.
 
-A local desktop atlas for ordinary Markdown vaults. Open **Larping** in the Linux app launcher, or run `./start.sh`. The desktop window uses an isolated Brave profile. For a regular browser run `./start.sh --server` and visit http://127.0.0.1:8777/.
+**[Quick start](#quick-start)** · [Watch the tour](docs/assets/tour.mp4) · [Hand controls](#hands-and-voice) · [File safety](#file-safety)
+
+[![Galaxy view of the sample vault, with folders as planets and 396 Markdown notes as stars](docs/galaxy.png)](docs/assets/tour.mp4)
+
+The recording switches from Galaxy to Brain, searches for a note and follows a wikilink. It uses a synthetic vault and mouse input.
 
 ## Quick start
 
-Use Linux with Python 3.11 and Brave for the desktop window, or any recent Chromium browser for server mode.
+Use Linux, Bash, Git, Python 3.11 with venv and pip, and a Chromium browser. The camera, microphone and speech models are optional. Run these commands in a terminal.
 
 ```bash
 git clone https://github.com/H0NEYP0T-466/Larping.git
 cd Larping
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python sample.py
 ./start.sh --server
 ```
 
-Open [Larping on localhost](http://127.0.0.1:8777/). To use the desktop window instead, stop the server and run `./start.sh` with `brave` on your PATH.
+Open [127.0.0.1:8777](http://127.0.0.1:8777/) on the same computer. Leave the terminal running. To use a separate desktop window, stop the server with Ctrl+C and run `./start.sh` with `brave` on your PATH.
 
 ## First visit
 
-Choose the vault root, for example `~/Obsidian/MyVault`, then **Use this folder**. The location is stored in `~/.local/share/larping/vault`. Use the vault button to change it. Hand control is optional. A first camera or microphone permission request must be approved through the browser. Closing the desktop app with × stops the local server.
+1. Click **Choose vault** and select the cloned repository’s `test-data/Example` directory. Click **Use this folder**. On a fresh sample you should see **396 notes in 12 folders**.
+2. Press **Ctrl+K**, type `Astronomy 1.md` and open the result. Follow **Garden 3** in the preview.
+3. Select **Split**, add a line and press **Ctrl+S**. Reopen the note to check your edit.
+4. Use the vault button in the header to choose your own Markdown folder. Larping remembers the path in `~/.local/share/larping/vault`.
 
-## Motion and zoom
+An existing Obsidian vault works directly. Larping reads Markdown and a subset of Obsidian syntax, including wikilinks, aliases and local image embeds. Obsidian plugins do not run here.
 
-Galaxy turns once every 64 seconds at 1×. Brighter file stars orbit their planets independently. Rotation slows as you zoom in and briefly holds when you point at a target. Motion starts on each launch. Use **Pause / Resume motion** in the header and **Graph → Animation speed** for 0.5× through 4×. Brain and the other views show pulses on active connections.
+## Choose a view
 
-Zoom out with **−**, the minus key, the wheel down, or by bringing two hands closer. Zoom in with **+**, the wheel up, or by spreading your hands. **Fit** or **0** returns to 100% and centers the graph.
+| View | What to look for |
+| --- | --- |
+| Galaxy | Choose a planet to explore a folder. Hover over a star for an excerpt. |
+| Brain | Follow the highlighted connections between folder clusters. |
+| Grove | Explore a branching arrangement of folder groups. |
+| River | Find notes by the month they were last edited. |
+| Density | Explore groups of files with overlapping text and path features. |
+| PCA | Compare files along the two directions of greatest variation. |
+| Centroid | Look near the middle for typical files and near the rim for outliers. |
+
+The atlas plots each indexed file. It limits labels, cards and folder markers to keep crowded areas readable. Shared parent folders are skipped when grouping. Your saved vault root stays the same.
+
+<details>
+<summary>How the three analysis views work</summary>
+
+[The local analysis](analysis_views.py) uses file paths, names, up to 15 extracted tags and the first 2,400 characters of Markdown content. Attachments contribute their paths and names. Larping weights terms with TF-IDF, reduces the vectors with truncated SVD and normalizes them.
+
+Density clusters files inside overlapping bins on the PCA plane. Shared members connect Mapper groups. The displayed neighbor radius is measured on that plane. PCA adds small visual offsets to separate coincident points. Centroid ranks files by distance from the mean vector. These views describe the indexed content. They do not measure reading time or attention.
+
+</details>
 
 ## Navigate
 
-- Galaxy uses planets for folders and orbiting stars for notes. Brain groups the same content into neural clusters. Grove is a stylized branching arrangement of groups, and River arranges groups by last edit month. The layout choice persists.
-- Select a group to drill down, a star to read, or hover for an excerpt. Drag to pan. Use the wheel or + and − to zoom. Fit resets the view. Graph controls labels, connections and cards. Every visible regular file is plotted. Labels, folder markers and preview cards are limited to reduce overlap. Zoom into a dense patch or use search to separate points. Shared parent directories are skipped for grouping only. The saved root stays unchanged.
-- **Density** shows overlapping Mapper groups. **PCA** shows the first two principal components with slight jitter to distinguish duplicate coordinates. **Centroid** ranks distance to the mean, placing typical files inside and outliers toward the rim. Hover over a point for its scores. The first use runs locally and takes a few seconds.
-- The analysis uses TF-IDF and a truncated SVD on file paths, tags and up to 2,400 characters per Markdown note. Attachments use path and filename only. Density uses overlapping bins of the PCA projection, clustering in the latent space, and links groups with shared members. The graph displays the strongest group links. The neighbor radius shown on hover uses the PCA plane. These views describe vault content, not time spent reading.
-- Choose Notes, Media or Files to narrow the index. Raster images, browser-supported video/audio and text snippets are read-only previews. Other attachments show metadata. Search scans note contents and all visible file paths. Only Markdown notes are editable.
-- Ctrl K searches filenames and content within the current scope. Choose Whole vault to clear filters. Use Tags, Tasks, Orphans, favorites, recent notes or Today for quick access.
-- The Links panel lists incoming and outgoing links and opens a neighborhood view. Wikilinks, aliases, local raster images, task checkboxes, tables and fenced code are supported. Ambiguous duplicate names favor a note in the same folder. This is not the Obsidian plugin runtime.
+**Ctrl+K** searches file paths and Markdown contents within the current scope. Choose **Whole vault** to clear the scope and filters. Use **Tasks** to find unchecked items, **Orphans** to find notes without resolved connections, and **Today** to open a daily note using Pakistan time.
+
+Open **Links** to see backlinks and outgoing links, or choose **Show neighborhood** to isolate the connected notes. Use a full vault-relative path when duplicate filenames make a wikilink ambiguous. Read, Write and Split views support editing Markdown with tables, fenced code and task checkboxes.
+
+### Motion and zoom
+
+| Action | Mouse or keyboard | Hand gesture |
+| --- | --- | --- |
+| Open a file | Click | Point, pinch and release |
+| Pan | Drag the atlas | Move an open palm |
+| Zoom in | Wheel up or `+` | Spread two hands |
+| Zoom out | Wheel down or `-` | Bring both hands closer |
+| Recenter at 100% | Fit or `0` | Pinch Fit |
+
+Galaxy makes one turn in about 64 seconds at 1× when uninterrupted. Rotation slows when zoomed in and briefly holds while you aim. **Pause** lasts for this session. Use **Graph** to change speed from 0.5× to 4× or toggle links, labels and preview cards.
 
 ## Hands and voice
 
-Pan with an open palm. Spread two hands to zoom in or bring them closer to zoom out. Point the index finger, touch thumb and index together, then separate to click. Hold and move to drag the map. Point near the top or bottom of a scrollable list to scroll. A pinch on a text field opens the screen keyboard. Controls adjusts reach and pinch sensitivity. Keep the hand lit and in camera view. Hand preference persists in this browser profile. Use Stop to release the camera.
+Select **Hand off** to start the camera and approve the browser permission. Point with your index finger. Touch your thumb to it, then release. Pinch a text field for the screen keyboard. Point near a list’s upper or lower edge to scroll. **Controls** adjusts reach and pinch sensitivity. **Stop** releases the camera. The browser remembers whether hand control was enabled.
 
-Select Dictate, speak and select Finish dictation. English runs through local Voxtype and Whisper Base.en. Click EN to cycle to experimental Urdu or Hindi translation to English via multilingual Whisper Tiny. Check the result before saving. Translation produces English meaning, not Roman Urdu transliteration. The microphone stops after approximately three minutes. Audio is converted by FFmpeg in a temporary directory and cleared after transcription.
+For dictation, install FFmpeg and Voxtype with Whisper Base.en locally. Open a note, select **Dictate**, speak and select **Finish dictation**. Review the inserted text before saving. Recordings stop after about three minutes.
+
+For experimental Urdu or Hindi speech translated into English, place [Whisper Tiny multilingual](https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin) at `models/ggml-tiny.bin`. Click **EN** to cycle languages. Translation produces English meaning rather than phonetic spelling. Speech weights are separate downloads.
 
 ## File safety
 
-Save explicitly with Ctrl S or Save. A new draft is written on first save. Moving, creating a folder, trashing and restoring are separate file operations. Moving does not rewrite other notes. External changes block stale writes. Refresh reindexes external edits, then reopen the note. Hidden paths and symbolic links are excluded. Trash stores notes inside the vault under `.larping-trash` until restored. Keep independent backups. The local server binds to loopback and checks host, origin and a session token. Do not expose it as a public server.
+- **Save writes to your actual vault.** Drafts stay unsaved until you choose Save or press Ctrl+S. Folder creation, moves, trash and restore are separate operations. Moving a note leaves links in other files unchanged.
+- Trash keeps notes in `.larping-trash` inside the vault. Restore them from **Trash**. Keep independent backups.
+- Hidden paths and symlinks are excluded. Only Markdown notes are editable. Images, browser-supported audio and video, text snippets and attachment metadata are read-only.
+- The server listens on loopback. Keep it private. Camera tracking runs on the device. See the [MediaPipe notice](ui/NOTICE) for metrics information. FFmpeg uses a temporary directory for transcription audio.
+
+## Troubleshooting
+
+| Symptom | What to try |
+| --- | --- |
+| A save reports an external change | Copy your draft somewhere safe. Refresh the vault, reopen the file and merge your edit. |
+| A file seems missing | Clear search and filters with Whole vault, then Refresh. Check for a hidden path, symlink or unreadable file. |
+| The cursor misses a target | Light your hand from the front, adjust reach in Controls and pause the animation. |
+| The server port is busy | Run `LARP_PORT=8799 ./start.sh --server` and open the address it prints. |
+| Dictation fails | Check that `ffmpeg` and `voxtype` are on PATH and the selected model is installed. |
 
 ## Local setup and tests
 
-MediaPipe runtime and hand tracking weights are bundled under `ui/` with their license and notice. Optional voice features require FFmpeg and Voxtype with the Whisper Base.en model installed locally. For experimental Urdu and Hindi translation, place the [multilingual Whisper Tiny model](https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin) at `models/ggml-tiny.bin`. Speech weights are excluded from Git.
+[Development and tests](CONTRIBUTING.md) covers the Python dependencies, browser fixtures and checks for all seven views. [Atlas checks](#atlas-checks) exercise a nested vault with more than a thousand files.
 
-Browser tests require FFmpeg, Python Playwright and Chromium (`python -m playwright install chromium` in the test environment).
+### Atlas checks
 
-Run `bash check.sh` and `bash gesture_test.sh` for disposable vault browser checks. The former uses a [MediaPipe hand fixture](https://storage.googleapis.com/mediapipe-tasks/hand_landmarker/woman_hands.jpg). The latter injects synthetic landmarks to exercise screen targeting. Run `.venv/bin/python backend_test.py` for conflict, traversal and voice checks with Voxtype's JFK fixture.
+Run `bash atlas_test.sh` after [setting up the test tools](CONTRIBUTING.md#running-checks). The test opens a moving star, checks zoom and pause, counts files in every layout and previews image, video and text attachments.
 
-## Atlas checks
+## Project information
 
-Run `bash atlas_test.sh` for the single-parent regression, all seven layouts and image, video and text previews.
+[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/H0NEYP0T-466/Larping/issues/new/choose) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+Larping’s original code is available under the [MIT License](LICENSE). Bundled components retain their own terms. See the [MediaPipe license](ui/LICENSE), [notices](ui/NOTICE) and [test fixture source](https://storage.googleapis.com/mediapipe-tasks/hand_landmarker/woman_hands.jpg).

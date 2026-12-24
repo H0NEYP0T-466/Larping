@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a reproducible problem
+labels:
+- bug
+title: '[Bug]: '
+body:
+- type: markdown
+  attributes:
+    value: Use invented notes and remove private paths, credentials and recordings.
+      Report vulnerabilities privately using SECURITY.md.
+- type: textarea
+  id: summary
+  attributes:
+    label: Summary
+    description: Which action or view failed?
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps to reproduce
+    description: Use numbered steps and the smallest synthetic vault that reproduces
+      the problem.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Expected behavior
+    description: What should happen?
+  validations:
+    required: true
+- type: textarea
+  id: actual
+  attributes:
+    label: Actual behavior
+    description: What did you see instead?
+  validations:
+    required: true
+- type: textarea
+  id: environment
+  attributes:
+    label: Environment
+    description: Include OS, browser version, Python version, commit and input method.
+  validations:
+    required: true
+- type: dropdown
+  id: severity
+  attributes:
+    label: Severity
+    description: How much does this affect your work?
+    options:
+    - Minor inconvenience
+    - Workflow impaired
+    - Workflow blocked
+    - Possible data loss
+  validations:
+    required: true
+- type: textarea
+  id: logs
+  attributes:
+    label: Logs
+    description: Paste only relevant, sanitized output.
+    render: shell
+  validations:
+    required: false
+- type: textarea
+  id: screenshots
+  attributes:
+    label: Screenshots
+    description: Use a synthetic vault. Hide identifying details.
+  validations:
+    required: false
+- type: textarea
+  id: additional
+  attributes:
+    label: Additional context
+    description: Include workarounds or the last known working version.
+  validations:
+    required: false
