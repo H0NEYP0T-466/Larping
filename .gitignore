@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+test-data/
+models/
+
+previews/
+.env*
+*.log
+*.pyc

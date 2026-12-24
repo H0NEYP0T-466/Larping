@@ -1,0 +1,9 @@
+markdown-it-py==4.4.0
+mdurl==0.1.2
+numpy==2.4.3
+scipy==1.17.1
+scikit-learn==1.9.1
+pillow==12.3.0
+narwhals==2.26.0
+threadpoolctl==3.7.0
+joblib==1.6.0
