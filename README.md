@@ -119,3 +119,5 @@ Run `bash atlas_test.sh` after [setting up the test tools](CONTRIBUTING.md#runni
 [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/H0NEYP0T-466/Larping/issues/new/choose) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 Larping’s original code is available under the [MIT License](LICENSE). Bundled components retain their own terms. See the [MediaPipe license](ui/LICENSE), [notices](ui/NOTICE) and [test fixture source](https://storage.googleapis.com/mediapipe-tasks/hand_landmarker/woman_hands.jpg).
+
+<p align="center">made with ❤️ by <a href="https://github.com/H0NEYP0T-466">Honeypot</a></p>
