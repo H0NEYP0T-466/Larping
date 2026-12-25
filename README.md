@@ -5,20 +5,49 @@
 <p align="center">
   <a href="#quick-start"><img src="docs/assets/platform.svg" alt="Platform: Linux"></a>
   <a href="requirements.txt"><img src="docs/assets/python.svg" alt="Tested with Python 3.11"></a>
+  <a href="LICENSE"><img src="docs/assets/license.svg" alt="License: MIT"></a>
   <a href="#choose-a-view"><img src="docs/assets/views.svg" alt="Seven atlas views"></a>
 </p>
 
 Open a folder of Markdown notes, pinch a star to read it, and follow its links to see which ideas connect. You can also do the whole walkthrough with a mouse and keyboard.
 
-**[Quick start](#quick-start)** · [Watch the tour](docs/assets/tour.mp4) · [Hand controls](#hands-and-voice) · [File safety](#file-safety)
+**[Quick start](#quick-start)** · [Requirements](#requirements-and-dependencies) · [Watch the tour](docs/assets/tour.mp4) · [Hand controls](#hands-and-voice) · [File safety](#file-safety)
 
 [![Galaxy view of the sample vault, with folders as planets and 396 Markdown notes as stars](docs/galaxy.png)](docs/assets/tour.mp4)
 
 The recording switches from Galaxy to Brain, searches for a note and follows a wikilink. It uses a synthetic vault and mouse input.
 
+## Requirements and dependencies
+
+For the browser app, use Linux with Bash, Git, Python 3.11 with `venv` and `pip`, and a Chromium browser. You can explore and edit notes with a mouse and keyboard.
+
+The [quick start](#quick-start) installs all nine packages from [requirements.txt](requirements.txt) in one step.
+
+| Python package | Pinned version | Purpose |
+| --- | --- | --- |
+| `markdown-it-py` | 4.4.0 | Render Markdown previews |
+| `mdurl` | 0.1.2 | Parse URLs in Markdown links |
+| `pillow` | 12.3.0 | Generate image previews |
+| `numpy` | 2.4.3 | Store and transform file vectors |
+| `scipy` | 1.17.1 | Support sparse matrices and numerical operations |
+| `scikit-learn` | 1.9.1 | Extract text features, project vectors and cluster files |
+| `narwhals` | 2.26.0 | Support dataframe interoperability in scikit-learn |
+| `joblib` | 1.6.0 | Support parallel operations in scikit-learn |
+| `threadpoolctl` | 3.7.0 | Manage native numerical library threads |
+
+### Optional features and development tools
+
+| Feature | Additional requirements |
+| --- | --- |
+| Desktop window | Brave available as `brave` on your PATH |
+| Hand controls | Webcam and camera permission. MediaPipe, WebAssembly and the hand model are bundled. |
+| English dictation | Microphone permission, FFmpeg, Voxtype and Whisper `base.en` |
+| Urdu or Hindi to English | Dictation tools plus the [multilingual Tiny model](#hands-and-voice) |
+| [Development checks](CONTRIBUTING.md#running-checks) | Node.js, FFmpeg, Python Playwright and its Chromium headless shell |
+
 ## Quick start
 
-Use Linux, Bash, Git, Python 3.11 with venv and pip, and a Chromium browser. The camera, microphone and speech models are optional. Run these commands in a terminal.
+Run these commands in a terminal.
 
 ```bash
 git clone https://github.com/H0NEYP0T-466/Larping.git
@@ -120,4 +149,4 @@ Run `bash atlas_test.sh` after [setting up the test tools](CONTRIBUTING.md#runni
 
 Larping’s original code is available under the [MIT License](LICENSE). Bundled components retain their own terms. See the [MediaPipe license](ui/LICENSE), [notices](ui/NOTICE) and [test fixture source](https://storage.googleapis.com/mediapipe-tasks/hand_landmarker/woman_hands.jpg).
 
-<p align="center">made with ❤️ by <a href="https://github.com/H0NEYP0T-466">Honeypot</a></p>
+<p align="center">Made with 💜 by <a href="https://github.com/H0NEYP0T-466">H0NEYP0T-466</a></p>
