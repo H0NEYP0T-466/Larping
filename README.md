@@ -11,15 +11,41 @@
 
 Open a folder of Markdown notes, pinch a star to read it, and follow its links to see which ideas connect. You can also do the whole walkthrough with a mouse and keyboard.
 
-**[Quick start](#quick-start)** · [Requirements](#requirements-and-dependencies) · [Watch the tour](docs/assets/tour.mp4) · [Hand controls](#hands-and-voice) · [File safety](#file-safety)
+**[Quick start](#quick-start)** · [Requirements](#requirements) · [Dependencies](#dependencies) · [Watch the tour](docs/assets/tour.mp4) · [Hand controls](#hands-and-voice) · [File safety](#file-safety)
 
 [![Galaxy view of the sample vault, with folders as planets and 396 Markdown notes as stars](docs/galaxy.png)](docs/assets/tour.mp4)
 
 The recording switches from Galaxy to Brain, searches for a note and follows a wikilink. It uses a synthetic vault and mouse input.
 
-## Requirements and dependencies
+<a id="requirements-and-dependencies"></a>
+
+## Requirements
+
+<p align="center">
+  <a href="#quick-start"><img src="docs/assets/badges/linux.svg" alt="Linux"></a>
+  <a href="#quick-start"><img src="docs/assets/badges/bash.svg" alt="Bash"></a>
+  <a href="#quick-start"><img src="docs/assets/badges/git.svg" alt="Git"></a>
+  <a href="#quick-start"><img src="docs/assets/badges/python.svg" alt="Python 3.11"></a>
+  <a href="#quick-start"><img src="docs/assets/badges/chromium.svg" alt="Chromium"></a>
+</p>
 
 For the browser app, use Linux with Bash, Git, Python 3.11 with `venv` and `pip`, and a Chromium browser. You can explore and edit notes with a mouse and keyboard.
+
+## Dependencies
+
+### Python packages
+
+<p align="center">
+  <a href="https://pypi.org/project/markdown-it-py/4.4.0/"><img src="docs/assets/badges/markdown-it-py.svg" alt="markdown-it-py 4.4.0"></a>
+  <a href="https://pypi.org/project/mdurl/0.1.2/"><img src="docs/assets/badges/mdurl.svg" alt="mdurl 0.1.2"></a>
+  <a href="https://pypi.org/project/numpy/2.4.3/"><img src="docs/assets/badges/numpy.svg" alt="numpy 2.4.3"></a>
+  <a href="https://pypi.org/project/scipy/1.17.1/"><img src="docs/assets/badges/scipy.svg" alt="scipy 1.17.1"></a>
+  <a href="https://pypi.org/project/scikit-learn/1.9.1/"><img src="docs/assets/badges/scikit-learn.svg" alt="scikit-learn 1.9.1"></a>
+  <a href="https://pypi.org/project/pillow/12.3.0/"><img src="docs/assets/badges/pillow.svg" alt="pillow 12.3.0"></a>
+  <a href="https://pypi.org/project/narwhals/2.26.0/"><img src="docs/assets/badges/narwhals.svg" alt="narwhals 2.26.0"></a>
+  <a href="https://pypi.org/project/threadpoolctl/3.7.0/"><img src="docs/assets/badges/threadpoolctl.svg" alt="threadpoolctl 3.7.0"></a>
+  <a href="https://pypi.org/project/joblib/1.6.0/"><img src="docs/assets/badges/joblib.svg" alt="joblib 1.6.0"></a>
+</p>
 
 The [quick start](#quick-start) installs all nine packages from [requirements.txt](requirements.txt) in one step.
 
@@ -35,7 +61,15 @@ The [quick start](#quick-start) installs all nine packages from [requirements.tx
 | `joblib` | 1.6.0 | Support parallel operations in scikit-learn |
 | `threadpoolctl` | 3.7.0 | Manage native numerical library threads |
 
-### Optional features and development tools
+### Optional features
+
+<p align="center">
+  <a href="#hands-and-voice"><img src="docs/assets/badges/brave.svg" alt="Brave"></a>
+  <a href="#hands-and-voice"><img src="docs/assets/badges/mediapipe.svg" alt="MediaPipe"></a>
+  <a href="#hands-and-voice"><img src="docs/assets/badges/ffmpeg.svg" alt="FFmpeg"></a>
+  <a href="#hands-and-voice"><img src="docs/assets/badges/voxtype.svg" alt="Voxtype"></a>
+  <a href="#hands-and-voice"><img src="docs/assets/badges/whisper.svg" alt="Whisper"></a>
+</p>
 
 | Feature | Additional requirements |
 | --- | --- |
@@ -43,7 +77,15 @@ The [quick start](#quick-start) installs all nine packages from [requirements.tx
 | Hand controls | Webcam and camera permission. MediaPipe, WebAssembly and the hand model are bundled. |
 | English dictation | Microphone permission, FFmpeg, Voxtype and Whisper `base.en` |
 | Urdu or Hindi to English | Dictation tools plus the [multilingual Tiny model](#hands-and-voice) |
-| [Development checks](CONTRIBUTING.md#running-checks) | Node.js, FFmpeg, Python Playwright and its Chromium headless shell |
+
+### Development and testing
+
+<p align="center">
+  <a href="CONTRIBUTING.md#running-checks"><img src="docs/assets/badges/node.js.svg" alt="Node.js"></a>
+  <a href="CONTRIBUTING.md#running-checks"><img src="docs/assets/badges/playwright.svg" alt="Playwright"></a>
+</p>
+
+[Development checks](CONTRIBUTING.md#running-checks) use Node.js for syntax checks, FFmpeg for media fixtures and Python Playwright with its Chromium headless shell for browser tests.
 
 ## Quick start
 
